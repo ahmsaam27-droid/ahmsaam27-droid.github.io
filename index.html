@@ -10,6 +10,68 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
+ <script>
+  // This is only an example; please update it to the latest SDK.
+  (function () {
+    var s = document.createElement('script');
+    s.src = './webSdk.produce.min.2.1.9.js';
+    s.async = true;
+    var s0 = document.getElementsByTagName('script')[0];
+    if (s0) {
+      s0.parentNode.insertBefore(s, s0);
+    } else {
+      document.head.appendChild(s);
+    }
+  })();
+
+  // Supported versions: 2.1.9+
+  window.MTpushInterfaceReady = () => {
+    // Get the unique identifier of user_str.
+    function randomUid() {
+      const keyStr = 'mtWebPushRandomUid';
+      let uid = window.localStorage.getItem(keyStr);
+      if (!uid) {
+        uid = new Date().getTime().toString(36) + Math.floor(Math.random() * 10000000).toString(36);
+        window.localStorage.setItem(keyStr, uid);
+      }
+      return uid;
+    }
+
+    // Register event listeners before initialization	
+    // Callback when Engagelab/**Mtpush** Channel disconnected
+    MTpushInterface.mtPush.onDisconnect(function () {
+      console.log("onDisconnect");
+    });
+    //Get push messages (web push, browser vendor channel)/"Callback function when receive the message from web push, browser channel"
+    MTpushInterface.onMsgReceive((msgData) => {
+      //msgData Data structure{data:{xxx},type:0} type:0 is the engagelab channel and 1 is the system channel
+      console.log("Get push Messages:", msgData);
+    });
+    //  Push initialization
+    MTpushInterface.init({
+      appkey: "", // Required. See above for application information
+      user_str: "adminDemo", // Required. User identifier, which identifies the user
+      fail(err) {
+        console.log("Failed to create an online push", err);
+      },
+      success(data) {
+        console.log("The online push is created successfully. Procedure", data);
+      },
+      webPushcallback(code, tip) {
+        console.log("The status code and prompt obtained by the user", code, tip);
+      },
+      swUrl: '', //The default **like this:**"/sw.min." + sdkEnv.version + ".js" ,This configuration item is the serverworker file address, the domain name must be the current domain name, and the path determines the serverworker scope.
+      canGetInfo(data) {
+        //Some configuration data that can be notified at this point is available to RegId after this callback function
+        console.log(data); //Related Configuration Information
+        console.log("get the RegId", MTpushInterface.getRegistrationID());
+      },
+      custom: (fuc) => {
+        //When using a custom prompt configuration, you need to manually call fuc() to request notification rights/**permission**. The request notification permission function can only be obtained through custom.
+        //fuc() Notification rights are requested when invoked/**it will get notification permission when invoked**
+      },
+    });
+</script
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
