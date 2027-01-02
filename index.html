@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسم — لوحة التحكم الدراسية | المستوى الثاني إلكتروني</title>
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="حاسم" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Cairo', system-ui, sans-serif; }
+    .tab-active {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-slate-900 flex items-center justify-center text-white shrink-0 shadow-sm">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg font-extrabold tracking-tight truncate">حاسم <span class="text-teal-600 dark:text-teal-400 font-bold text-sm">| مساعدك الدراسي</span></h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">جامعة حضرموت • هندسة كهربائية وإلكترونية • المستوى الثاني (2026–2027)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="openNotifBtn" type="button" aria-label="التنبيهات" class="relative p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+          <i data-lucide="bell" class="w-4 h-4 text-slate-700 dark:text-slate-200"></i>
+          <span id="notifBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button id="openDownloadBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-teal-600/30 bg-teal-50 hover:bg-teal-100 dark:bg-teal-900/30 dark:hover:bg-teal-900/50 text-teal-800 dark:text-teal-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">تنزيل</span>
+        </button>
+        <button id="openAddTaskTop" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">إضافة واجب</span>
+        </button>
+        <button id="themeToggle" type="button" aria-label="تبديل المظهر" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar" aria-label="التنقل الرئيسي">
+      <button type="button" data-tab="overview" class="nav-tab tab-active inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        الرئيسية
+      </button>
+      <button type="button" data-tab="schedule" class="nav-tab bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+        الجدول الأسبوعي
+      </button>
+      <button type="button" data-tab="tasks" class="nav-tab bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+        <i data-lucide="check-square" class="w-4 h-4"></i>
+        متتبع الواجبات
+        <span id="navPendingBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-amber-500 text-white font-bold">0</span>
+      </button>
+      <button type="button" data-tab="courses" class="nav-tab bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+        <i data-lucide="book-open" class="w-4 h-4"></i>
+        المواد السبع
+      </button>
+      <button type="button" data-tab="ai" class="nav-tab bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+        <i data-lucide="sparkles" class="w-4 h-4 text-teal-600 dark:text-teal-400"></i>
+        اسأل حاسم (AI)
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- OVERVIEW TAB -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-l from-slate-900 via-slate-800 to-teal-900 text-white p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 text-teal-200 text-xs font-medium">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+              موعد المراجعة اليومية الثابت: 4:00 – 5:30 عصراً (السبت إلى الأربعاء)
+            </div>
+            <h2 id="todayGreeting" class="text-xl sm:text-2xl font-extrabold">أهلاً بك يا بطل في حاسم 👋</h2>
+            <p id="todaySubtitle" class="text-sm text-slate-200">هنا ملخص يومك الدراسي، محاضرات الغد، ومتابعة واجباتك في مكان واحد.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button id="copyCheckinBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              نسخ ملخص اليوم لحاسم
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1">
+            <span>إجمالي المواد</span>
+            <i data-lucide="book-open" class="w-4 h-4 text-teal-600"></i>
+          </div>
+          <p class="text-2xl font-extrabold">7</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">منها 3 مواد عملية بالمعامل</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1">
+            <span>محاضرات الغد</span>
+            <i data-lucide="calendar-check" class="w-4 h-4 text-blue-600"></i>
+          </div>
+          <p id="statTomorrowCount" class="text-2xl font-extrabold">0</p>
+          <p id="statTomorrowDay" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">—</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1">
+            <span>واجبات معلّقة</span>
+            <i data-lucide="alert-circle" class="w-4 h-4 text-amber-500"></i>
+          </div>
+          <p id="statPendingTasks" class="text-2xl font-extrabold">0</p>
+          <p id="statOverdueHint" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">لا توجد واجبات مسجلة</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs mb-1">
+            <span>نسبة إنجاز الواجبات</span>
+            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <p id="statCompletionRate" class="text-2xl font-extrabold">0%</p>
+          <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-2 overflow-hidden">
+            <div id="statProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-column panel: Tomorrow lectures + Pending Tasks -->
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <i data-lucide="sunrise" class="w-4 h-4 text-teal-600"></i>
+              <span id="tomorrowSectionTitle">محاضرات يوم الغد</span>
+            </h3>
+            <button type="button" data-go-tab="schedule" class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline cursor-pointer">عرض الجدول كاملاً</button>
+          </div>
+          <div id="tomorrowClassesList" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <i data-lucide="list-todo" class="w-4 h-4 text-amber-500"></i>
+              الواجبات القادمة
+            </h3>
+            <button type="button" data-go-tab="tasks" class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline cursor-pointer">إدارة الكل</button>
+          </div>
+          <div id="overviewTasksList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE TAB -->
+    <section id="tab-schedule" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">الجدول الدراسي الأسبوعي</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اضغط أيقونة التعديل لتغيير القاعة أو الوقت أو الدكتور، أو أضف محاضرة جديدة.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <button id="openAddSchedBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition cursor-pointer">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            إضافة محاضرة
+          </button>
+          <button id="resetSchedBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            استعادة الافتراضي
+          </button>
+        </div>
+      </div>
+      <div id="dayFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="scheduleGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TASKS TAB -->
+    <section id="tab-tasks" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">متتبع الواجبات والتسليمات</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">سجّل واجباتك وتقارير المعامل وتابع تقدمك. تُحفظ بياناتك تلقائياً في المتصفح.</p>
+        </div>
+        <button id="openAddTaskBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition cursor-pointer">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          واجب جديد
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3">
+        <div class="flex items-center gap-1.5" id="taskStatusFilters">
+          <button type="button" data-filter="all" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-teal-600 cursor-pointer">الكل</button>
+          <button type="button" data-filter="pending" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer">معلّق</button>
+          <button type="button" data-filter="done" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer">مكتمل</button>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <select id="taskCourseFilter" class="flex-1 sm:flex-none rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="all">كل المواد</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tasksListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- COURSES TAB -->
+    <section id="tab-courses" class="tab-panel hidden space-y-5">
+      <div>
+        <h2 class="text-xl font-extrabold">المواد الدراسية السبع (المستوى الثاني)</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">أضف ملاحظات المحاضرة وصور السبورة مباشرة لكل مادة، وسجّل عنوان الدرس القادم لطلب شرحه.</p>
+      </div>
+      <div id="coursesGrid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- AI ASSISTANT TAB -->
+    <section id="tab-ai" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-teal-600"></i>
+            اسأل حاسم — الذكاء الاصطناعي والبحث في يوتيوب
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر المادة، اكتب عنوان الدرس أو سؤالك، وأضف ملازمك النصية ليعتمد عليها حاسم في الشرح.</p>
+        </div>
+        <button id="toggleApiSettingsBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <i data-lucide="key-round" class="w-4 h-4 text-amber-500"></i>
+          إعداد مفتاح Gemini API
+        </button>
+      </div>
+
+      <!-- API Key Settings Panel (collapsible) -->
+      <div id="apiSettingsPanel" class="hidden bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-4 space-y-3">
+        <div class="flex items-start gap-2.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-teal-600 mt-0.5 shrink-0"></i>
+          <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+            <p class="font-bold text-slate-800 dark:text-slate-100">ربط الذكاء الاصطناعي الحي (اختياري)</p>
+            <p>لتفعيل الرد المباشر داخل موقعك بعد تنزيله، ضع مفتاح <strong>Gemini API</strong> الخاص بك (يمكن الحصول عليه مجاناً من Google AI Studio). يُحفظ المفتاح محلياً في متصفحك فقط ولا يُرسل لأي جهة خارج Google.</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="geminiApiKeyInput" type="password" placeholder="AIza..." class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <button id="saveApiKeyBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold cursor-pointer">حفظ المفتاح</button>
+          <button id="clearApiKeyBtn" type="button" class="px-3 py-2 rounded-xl border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer">حذف</button>
+        </div>
+        <p id="apiKeyStatus" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-5">
+        <!-- Course Materials / Sources Sidebar -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3 h-fit">
+          <h3 class="font-bold text-sm flex items-center gap-2">
+            <i data-lucide="folder-open" class="w-4 h-4 text-teal-600"></i>
+            ملازم ومصادر المادة
+          </h3>
+          <div>
+            <label for="aiCourseSelect" class="block text-xs font-semibold mb-1">المادة الحالية</label>
+            <select id="aiCourseSelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+          </div>
+          <div>
+            <label for="aiLessonTopic" class="block text-xs font-semibold mb-1">عنوان الدرس أو المحاضرة</label>
+            <input id="aiLessonTopic" type="text" placeholder="مثال: Gauss Law أو PN Junction" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <button id="smartYoutubeBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+            ابحث في يوتيوب عن هذا الدرس
+          </button>
+
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">نصوص الملازم المحفوظة</span>
+              <label class="text-[11px] font-bold text-teal-600 dark:text-teal-400 hover:underline cursor-pointer">
+                + رفع ملف نصي
+                <input id="uploadMaterialInput" type="file" accept=".txt,.md,text/plain" class="hidden" />
+              </label>
+            </div>
+            <textarea id="aiCourseMaterialText" rows="5" placeholder="الصق هنا ملخص الملزمة أو أهم نقاط المادة (تُحفظ لكل مادة وتُستخدم تلقائياً في الإجابات)..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+            <button id="saveMaterialBtn" type="button" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-700 text-white text-xs font-semibold hover:opacity-90 cursor-pointer">حفظ مصدر المادة</button>
+          </div>
+        </div>
+
+        <!-- Chat Panel -->
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col min-h-[420px] max-h-[640px] overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="aiActiveCourseLabel">محادثة حاسم</span>
+            </div>
+            <button id="clearAiChatBtn" type="button" class="text-[11px] text-slate-500 hover:text-rose-500 cursor-pointer">مسح المحادثة</button>
+          </div>
+
+          <div id="aiChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm"></div>
+
+          <form id="aiChatForm" class="p-3 border-t border-slate-200 dark:border-slate-800 flex items-end gap-2 bg-slate-50/70 dark:bg-slate-900">
+            <textarea id="aiPromptInput" rows="2" placeholder="اكتب سؤالك أو عنوان الدرس الذي تريد شرحه..." class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea>
+            <button id="aiSendBtn" type="submit" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shrink-0 inline-flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              إرسال
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Task Modal -->
+  <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="modalTitle" class="font-extrabold text-base">إضافة واجب جديد</h3>
+        <button id="closeTaskModal" type="button" aria-label="إغلاق" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="taskForm" class="p-5 space-y-4">
+        <input type="hidden" id="taskEditId" />
+        <div>
+          <label for="taskTitle" class="block text-xs font-bold mb-1">عنوان الواجب أو التقرير *</label>
+          <input id="taskTitle" type="text" required placeholder="مثال: تقرير تجربة الدايود رقم 1" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="taskCourse" class="block text-xs font-bold mb-1">المادة</label>
+            <select id="taskCourse" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+          </div>
+          <div>
+            <label for="taskDue" class="block text-xs font-bold mb-1">موعد التسليم</label>
+            <input id="taskDue" type="date" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+        <div>
+          <label for="taskPriority" class="block text-xs font-bold mb-1">الأولوية</label>
+          <select id="taskPriority" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="high">عالية (عاجل)</option>
+            <option value="medium" selected>متوسطة</option>
+            <option value="low">عادية</option>
+          </select>
+        </div>
+        <div>
+          <label for="taskNotes" class="block text-xs font-bold mb-1">ملاحظات أو تفاصيل إضافية</label>
+          <textarea id="taskNotes" rows="2" placeholder="رقم المسائل أو المطلوب في التقرير..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelTaskBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold cursor-pointer">حفظ الواجب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notifications Center Modal -->
+  <div id="notifModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i data-lucide="bell-ring" class="w-4 h-4 text-teal-600"></i>
+          مركز التنبيهات وإشعارات الواجبات
+        </h3>
+        <button id="closeNotifModal" type="button" aria-label="إغلاق" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div class="p-3.5 rounded-xl bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800/60 flex items-center justify-between gap-3">
+          <div class="text-xs">
+            <p class="font-bold text-teal-900 dark:text-teal-200">إشعارات المتصفح المباشرة</p>
+            <p id="notifPermissionStatus" class="text-teal-700 dark:text-teal-300 mt-0.5">اضغط لتفعيل تنبيهات الواجبات وموعد المراجعة (4:00 عصراً) أثناء فتح الموقع.</p>
+          </div>
+          <button id="enableBrowserNotifBtn" type="button" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0 cursor-pointer">تفعيل</button>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400">التنبيهات النشطة حالياً</h4>
+          <div id="notifListContainer" class="space-y-2"></div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <button id="testNotifBtn" type="button" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">تجربة تنبيه الآن</button>
+          <button id="exportIcsBtn" type="button" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 dark:bg-teal-600 text-white text-xs font-bold hover:opacity-90 cursor-pointer">تصدير للتقويم (.ics)</button>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          ملاحظة: تعمل إشعارات المتصفح أثناء فتح الملف في المتصفح. لتصلك تنبيهات حتى عند إغلاق الجوال، صدّر الواجبات للتقويم (.ics) أو اترك تذكيرات تقويم Google مفعّلة.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download & Install Modal -->
+  <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i data-lucide="download" class="w-4 h-4 text-teal-600"></i>
+          تنزيل وحفظ موقع «حاسم»
+        </h3>
+        <button id="closeDownloadModal" type="button" aria-label="إغلاق" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          نزّل ملف الموقع الكامل على جوالك أو جهازك لتفتحه مباشرة بدون الرجوع للمحادثة كل يوم، مع الاحتفاظ بجميع واجباتك وملاحظاتك محلياً.
+        </p>
+        <div class="space-y-2.5">
+          <button id="installPwaBtn" type="button" class="hidden w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-sm font-bold transition cursor-pointer">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            تثبيت «حاسم» كتطبيق على الجوال الآن
+          </button>
+          <button id="downloadHtmlFileBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition cursor-pointer">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            تنزيل الموقع (hasim_dashboard.html)
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="exportBackupBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i>
+              حفظ نسخة احتياطية
+            </button>
+            <label class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              استيراد بيانات
+              <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
+          <p class="font-bold">طريقة إضافته للشاشة الرئيسية:</p>
+          <p>افتح الملف في Chrome أو Safari، ثم اختر القائمة ← <strong>إضافة إلى الشاشة الرئيسية</strong> ليظهر كأيقونة سريعة على جوالك.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Schedule Modal -->
+  <div id="schedModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="schedModalTitle" class="font-extrabold text-base">تعديل المحاضرة</h3>
+        <button id="closeSchedModal" type="button" aria-label="إغلاق" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="schedForm" class="p-5 space-y-3.5 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="schedEditId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="schedDay" class="block text-xs font-bold mb-1">اليوم *</label>
+            <select id="schedDay" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="الأحد">الأحد</option>
+              <option value="الاثنين">الاثنين</option>
+              <option value="الثلاثاء">الثلاثاء</option>
+              <option value="الأربعاء">الأربعاء</option>
+              <option value="الخميس">الخميس</option>
+            </select>
+          </div>
+          <div>
+            <label for="schedType" class="block text-xs font-bold mb-1">النوع</label>
+            <select id="schedType" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="نظري">نظري</option>
+              <option value="معمل">معمل</option>
+              <option value="نظري + تطبيق">نظري + تطبيق</option>
+              <option value="عملي">عملي</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="schedCourse" class="block text-xs font-bold mb-1">ربط بمادة</label>
+          <select id="schedCourse" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+        </div>
+        <div>
+          <label for="schedTitle" class="block text-xs font-bold mb-1">اسم المحاضرة *</label>
+          <input id="schedTitle" type="text" required placeholder="مثال: EM Theory" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label for="schedSubtitle" class="block text-xs font-bold mb-1">وصف قصير / الاسم بالعربي</label>
+          <input id="schedSubtitle" type="text" placeholder="مثال: النظرية الكهرومغناطيسية" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="schedTime" class="block text-xs font-bold mb-1">الوقت *</label>
+            <input id="schedTime" type="text" required placeholder="8:00 – 10:00" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="schedRoom" class="block text-xs font-bold mb-1">القاعة *</label>
+            <input id="schedRoom" type="text" required placeholder="C203" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+        <div>
+          <label for="schedLecturer" class="block text-xs font-bold mb-1">المحاضر / المهندس</label>
+          <input id="schedLecturer" type="text" placeholder="د. ..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelSchedBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold cursor-pointer">حفظ في الجدول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Course Lecture Notebook & Board Photos Modal -->
+  <div id="lectureNoteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="lecModalTitle" class="font-extrabold text-base truncate">دفتر ملاحظات المحاضرة</h3>
+          <p id="lecModalSub" class="text-xs text-slate-500 dark:text-slate-400 truncate">دوّن كلام الدكتور وصوّر السبورة واحفظها داخل هذه المادة.</p>
+        </div>
+        <button id="closeLecModal" type="button" aria-label="إغلاق" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- New Lecture Note Form -->
+        <form id="lecNoteForm" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
+          <input type="hidden" id="lecCourseId" />
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="lecNoteTitle" class="block text-xs font-bold mb-1">عنوان المحاضرة / الملاحظة *</label>
+              <input id="lecNoteTitle" type="text" required placeholder="مثال: قانون غاوس - المحاضرة 2" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div>
+              <label for="lecNoteDate" class="block text-xs font-bold mb-1">التاريخ</label>
+              <input id="lecNoteDate" type="date" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+          </div>
+          <div>
+            <label for="lecNoteBody" class="block text-xs font-bold mb-1">ملاحظاتك مع الدكتور</label>
+            <textarea id="lecNoteBody" rows="3" placeholder="اكتب القوانين المهمة أو النقاط التي ركّز عليها الدكتور..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-teal-600/40 bg-teal-50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-200 text-xs font-bold cursor-pointer hover:opacity-90">
+                <i data-lucide="camera" class="w-4 h-4"></i>
+                تصوير السبورة
+                <input id="lecCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i data-lucide="image-plus" class="w-4 h-4 text-indigo-500"></i>
+                إضافة صورة من المعرض
+                <input id="lecGalleryInput" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i>
+              حفظ الملاحظة
+            </button>
+          </div>
+          <div id="lecPendingPhotosPreview" class="hidden flex flex-wrap gap-2 pt-1"></div>
+        </form>
+
+        <!-- Saved Notes List -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400">الملاحظات وصور السبورة المحفوظة</h4>
+          <div id="lecNotesList" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-screen Photo Lightbox -->
+  <div id="photoLightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/90">
+    <button id="closeLightboxBtn" type="button" aria-label="إغلاق الصورة" class="absolute top-4 left-4 p-2 rounded-full bg-white/15 hover:bg-white/25 text-white cursor-pointer">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <img id="lightboxImg" src="" alt="صورة السبورة" class="max-w-full max-h-[88vh] rounded-xl object-contain shadow-2xl" />
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-teal-600 text-white text-xs sm:text-sm font-semibold shadow-lg"></div>
+
+  <script>
+    const DAYS_ORDER = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+    const JS_DAY_TO_AR = {
+      0: 'الأحد',
+      1: 'الاثنين',
+      2: 'الثلاثاء',
+      3: 'الأربعاء',
+      4: 'الخميس',
+      5: 'الجمعة',
+      6: 'السبت'
+    };
+
+    const COURSES = [
+      {
+        id: 'em',
+        code: 'EM Theory',
+        nameAr: 'النظرية الكهرومغناطيسية',
+        lecturer: 'د. سالم بن دعيق',
+        room: 'C203 (معدّلة من C103)',
+        hasLab: false,
+        color: 'indigo',
+        badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300',
+        summary: 'المجالات الكهربائية والمغناطيسية، قانون غاوس، فاراداي، ومعادلات ماكسويل والموجات.',
+        tip: 'راجع حساب المتجهات وأنظمة الإحداثيات (كارتيزي، أسطواني، كروي) قبل المحاضرة.'
+      },
+      {
+        id: 'devices',
+        code: 'Electronic Devices',
+        nameAr: 'الأجهزة الإلكترونية',
+        lecturer: 'د. الحوثري',
+        room: 'C203 (معدّلة من C103)',
+        hasLab: true,
+        color: 'teal',
+        badge: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300',
+        summary: 'أشباه الموصلات، الدايود (Diode)، والترانزستورات (BJT / MOSFET) وخصائصها العملية.',
+        tip: 'اربط دائماً بين المعادلات النظرية وقراءات الأوسيلوسكوب والأفوميتر في معمل الاثنين.'
+      },
+      {
+        id: 'circuits2',
+        code: 'Electric Circuits 2',
+        nameAr: 'الدوائر الكهربائية 2',
+        lecturer: 'د. باعلي',
+        room: 'C103',
+        hasLab: true,
+        color: 'blue',
+        badge: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300',
+        summary: 'التيار المتردد (AC)، الأعداد المركبة (Phasors)، القدرة الكهربائية، الرنين، وثلاثي الطور.',
+        tip: 'حل المسائل بيدك خطوة بخطوة واستخدم الآلة الحاسبة في وضع Complex لتختصر الوقت.'
+      },
+      {
+        id: 'dsd',
+        code: 'Digital System Design',
+        nameAr: 'تصميم الأنظمة الرقمية',
+        lecturer: 'د. باشعيوث',
+        room: 'C103',
+        hasLab: true,
+        color: 'emerald',
+        badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
+        summary: 'الأنظمة العددية، البوابات المنطقية، خرائط كارنوف (K-Maps)، والدوائر التوافقية والتتابعية.',
+        tip: 'درّب نفسك على كتاب Morris Mano — الفهم هنا منطقي وممتع جداً في الاختبارات.'
+      },
+      {
+        id: 'diff',
+        code: 'Differential Equations L+T',
+        nameAr: 'المعادلات التفاضلية',
+        lecturer: 'غير محدد في الجدول',
+        room: 'C103',
+        hasLab: false,
+        color: 'violet',
+        badge: 'bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300',
+        summary: 'تصنيف المعادلات التفاضلية وحلها (فصل المتغيرات، المتجانسة، الرتب العليا، وتطبيقات هندسية).',
+        tip: 'تعتمد عليها مباشرة دوائر RLC في الكهرباء؛ أتقن طرق التكامل الأساسية.'
+      },
+      {
+        id: 'comm',
+        code: 'Communication Skills',
+        nameAr: 'مهارات الاتصال',
+        lecturer: 'مكتوب بخط اليد (يحتاج تأكيد)',
+        room: 'C103',
+        hasLab: false,
+        color: 'amber',
+        badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
+        summary: 'مهارات التواصل الفعّال، العرض والتقديم، وكتابة التقارير الأكاديمية والهندسية.',
+        tip: 'اهتم بالمشاركة والعروض العملية لأنها ترفع معدلك بسهولة.'
+      },
+      {
+        id: 'drawing',
+        code: 'Engineering Drawing',
+        nameAr: 'الرسم الهندسي',
+        lecturer: 'غير محدد في الجدول',
+        room: 'مرسم (1)',
+        hasLab: false,
+        color: 'rose',
+        badge: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300',
+        summary: 'استخراج المساقط الثلاثة، الأبعاد، القطاعات الهندسية، وقراءة المخططات.',
+        tip: 'جهّز أدوات الرسم الهندسي والمثلثات والورق مساء الأربعاء قبل حصة الخميس.'
+      }
+    ];
+
+    const DEFAULT_SCHEDULE = [
+      { id: 's1', day: 'الأحد', time: '8:00 – 12:00', title: 'EM Theory', subtitle: 'النظرية الكهرومغناطيسية', room: 'C203 (معدّلة من C103)', lecturer: 'د. سالم بن دعيق', courseId: 'em', type: 'نظري' },
+      { id: 's2', day: 'الأحد', time: '12:00 – 2:00', title: 'Electronic Devices', subtitle: 'الأجهزة الإلكترونية', room: 'C203 (معدّلة من C103)', lecturer: 'د. الحوثري', courseId: 'devices', type: 'نظري' },
+      { id: 's3', day: 'الاثنين', time: '8:00 – 2:00', title: 'LABs (يوم المعامل)', subtitle: 'Digital System Design / Electronic Devices / Electrical Circuits 2', room: 'LABs', lecturer: 'أ. العمودي + م. خالد بن صديق + م. بن عيدان', courseId: 'devices', type: 'معمل' },
+      { id: 's4', day: 'الثلاثاء', time: '8:00 – 10:00', title: 'Electric Circuits 2', subtitle: 'الدوائر الكهربائية 2', room: 'C103', lecturer: 'د. باعلي', courseId: 'circuits2', type: 'نظري' },
+      { id: 's5', day: 'الثلاثاء', time: '10:00 – 12:00', title: 'Communication Skills', subtitle: 'مهارات الاتصال', room: 'C103', lecturer: 'مكتوب بخط اليد (يحتاج تأكيد)', courseId: 'comm', type: 'نظري' },
+      { id: 's6', day: 'الأربعاء', time: '8:00 – 10:00', title: 'Digital System Design', subtitle: 'تصميم الأنظمة الرقمية', room: 'C103', lecturer: 'د. باشعيوث', courseId: 'dsd', type: 'نظري' },
+      { id: 's7', day: 'الأربعاء', time: '10:00 – 12:00', title: 'Differential Equations L+T', subtitle: 'المعادلات التفاضلية (محاضرة + تطبيق)', room: 'C103', lecturer: 'غير محدد في الجدول', courseId: 'diff', type: 'نظري + تطبيق' },
+      { id: 's8', day: 'الخميس', time: '10:00 – 12:00', title: 'Engineering Drawing', subtitle: 'الرسم الهندسي', room: 'مرسم (1)', lecturer: 'غير محدد في الجدول', courseId: 'drawing', type: 'عملي' }
+    ];
+
+    const STORAGE_KEYS = {
+      tasks: 'hasim_tasks_v1',
+      courseNotes: 'hasim_course_notes_v1',
+      theme: 'hasim_theme_v1',
+      apiKey: 'hasim_gemini_api_key_v1',
+      materials: 'hasim_course_materials_v1',
+      aiChat: 'hasim_ai_chat_v1',
+      schedule: 'hasim_schedule_v1',
+      lectureNotes: 'hasim_lecture_notes_v1'
+    };
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSave(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // ignore storage errors in restricted contexts
+      }
+    }
+
+    let state = {
+      activeTab: 'overview',
+      selectedDay: 'الكل',
+      taskFilter: 'all',
+      taskCourseFilter: 'all',
+      tasks: safeLoad(STORAGE_KEYS.tasks, []),
+      courseNotes: safeLoad(STORAGE_KEYS.courseNotes, {}),
+      materials: safeLoad(STORAGE_KEYS.materials, {}),
+      aiChat: safeLoad(STORAGE_KEYS.aiChat, []),
+      selectedAiCourse: 'em',
+      schedule: safeLoad(STORAGE_KEYS.schedule, null) || DEFAULT_SCHEDULE.map(x => ({ ...x })),
+      lectureNotes: safeLoad(STORAGE_KEYS.lectureNotes, {}),
+      pendingPhotos: []
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('تعذّر النسخ التلقائي');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getCourseById(id) {
+      return COURSES.find(c => c.id === id) || COURSES[0];
+    }
+
+    function getTomorrowInfo() {
+      const now = new Date();
+      const tomorrow = new Date(now);
+      tomorrow.setDate(now.getDate() + 1);
+      const dayAr = JS_DAY_TO_AR[tomorrow.getDay()];
+      // If tomorrow is Friday/Saturday, preview Sunday's first classes
+      const targetDay = DAYS_ORDER.includes(dayAr) ? dayAr : 'الأحد';
+      const classes = state.schedule.filter(s => s.day === targetDay);
+      const isWeekend = !DAYS_ORDER.includes(dayAr);
+      return { dayAr, targetDay, classes, isWeekend };
+    }
+
+    function formatDateAr(dateStr) {
+      if (!dateStr) return 'بدون تاريخ محدد';
+      try {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.toLocaleDateString('ar-YE', { weekday: 'short', day: 'numeric', month: 'short' });
+      } catch (e) {
+        return dateStr;
+      }
+    }
+
+    function getPriorityMeta(priority) {
+      if (priority === 'high') return { label: 'عالية', cls: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' };
+      if (priority === 'low') return { label: 'عادية', cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
+      return { label: 'متوسطة', cls: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' };
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('tab-active', isActive);
+        if (isActive) {
+          btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+        } else {
+          btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function renderOverview() {
+      const info = getTomorrowInfo();
+      const pending = state.tasks.filter(t => !t.done);
+      const done = state.tasks.filter(t => t.done);
+      const total = state.tasks.length;
+      const pct = total > 0 ? Math.round((done.length / total) * 100) : 0;
+
+      document.getElementById('navPendingBadge').textContent = pending.length;
+      document.getElementById('statPendingTasks').textContent = pending.length;
+      document.getElementById('statCompletionRate').textContent = pct + '%';
+      document.getElementById('statProgressBar').style.width = pct + '%';
+      document.getElementById('statOverdueHint').textContent =
+        total === 0 ? 'اضغط «إضافة واجب» للبدء' : `${done.length} مكتمل من أصل ${total}`;
+
+      document.getElementById('statTomorrowCount').textContent = info.classes.length;
+      document.getElementById('statTomorrowDay').textContent = info.isWeekend
+        ? `القادم: يوم ${info.targetDay}`
+        : `يوم ${info.targetDay}`;
+
+      document.getElementById('tomorrowSectionTitle').textContent = info.isWeekend
+        ? `محاضرات يوم ${info.targetDay} القادمة`
+        : `محاضرات يوم غدٍ (${info.targetDay})`;
+
+      const classesBox = document.getElementById('tomorrowClassesList');
+      classesBox.innerHTML = info.classes.map(item => {
+        const isLab = item.type === 'معمل';
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-sm">${escapeHtml(item.title)}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full font-semibold ${isLab ? 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300' : 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300'}">${escapeHtml(item.type)}</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(item.subtitle)}</p>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-300 mt-2">
+                <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-teal-600"></i>${escapeHtml(item.time)}</span>
+                <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-500"></i>${escapeHtml(item.room)}</span>
+                <span class="inline-flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5 text-indigo-500"></i>${escapeHtml(item.lecturer)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const tasksBox = document.getElementById('overviewTasksList');
+      if (pending.length === 0) {
+        tasksBox.innerHTML = `
+          <div class="p-6 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 text-sm">
+            <p class="font-semibold">لا توجد واجبات معلّقة حالياً 🎉</p>
+            <p class="text-xs mt-1">أضف أي واجب أو تقرير معمل لتتابعه هنا ومع حاسم يومياً.</p>
+          </div>
+        `;
+      } else {
+        tasksBox.innerHTML = pending.slice(0, 4).map(t => {
+          const course = getCourseById(t.courseId);
+          const pr = getPriorityMeta(t.priority);
+          return `
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex items-center gap-3">
+              <button type="button" data-toggle-task="${t.id}" aria-label="إتمام الواجب" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 hover:border-teal-500 flex items-center justify-center shrink-0 cursor-pointer"></button>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-bold truncate">${escapeHtml(t.title)}</p>
+                <div class="flex flex-wrap items-center gap-2 mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <span>${escapeHtml(course.code)}</span>
+                  <span>•</span>
+                  <span>${escapeHtml(formatDateAr(t.due))}</span>
+                  <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${pr.cls}">${pr.label}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function renderSchedule() {
+      const filtersEl = document.getElementById('dayFilters');
+      const allDays = ['الكل', ...DAYS_ORDER];
+      filtersEl.innerHTML = allDays.map(d => {
+        const active = state.selectedDay === d;
+        return `<button type="button" data-day="${d}" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${active ? 'bg-slate-900 text-white dark:bg-teal-600' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'}">${d}</button>`;
+      }).join('');
+
+      const daysToShow = state.selectedDay === 'الكل' ? DAYS_ORDER : [state.selectedDay];
+      const grid = document.getElementById('scheduleGrid');
+      grid.innerHTML = daysToShow.map(day => {
+        const items = state.schedule.filter(s => s.day === day);
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+            <div class="px-4 py-3 bg-slate-100/80 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <h3 class="font-extrabold text-sm">${day}</h3>
+              <span class="text-xs text-slate-500 dark:text-slate-400">${items.length} ${items.length === 1 ? 'فترة' : 'فترات'}</span>
+            </div>
+            <div class="p-4 space-y-3 flex-1">
+              ${items.map(item => `
+                <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-1.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="font-bold text-sm leading-snug">${escapeHtml(item.title)}</span>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${item.type === 'معمل' ? 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300' : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'}">${escapeHtml(item.type)}</span>
+                      <button type="button" data-edit-sched="${escapeHtml(item.id)}" aria-label="تعديل المحاضرة" class="p-1 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                      <button type="button" data-delete-sched="${escapeHtml(item.id)}" aria-label="حذف المحاضرة" class="p-1 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(item.subtitle)}</p>
+                  <div class="pt-1 flex flex-col gap-1 text-xs text-slate-600 dark:text-slate-300">
+                    <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-teal-600"></i>${escapeHtml(item.time)}</span>
+                    <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-500"></i>${escapeHtml(item.room)}</span>
+                    <span class="inline-flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5 text-indigo-500"></i>${escapeHtml(item.lecturer)}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderTasks() {
+      const container = document.getElementById('tasksListContainer');
+      let list = [...state.tasks];
+      if (state.taskFilter === 'pending') list = list.filter(t => !t.done);
+      if (state.taskFilter === 'done') list = list.filter(t => t.done);
+      if (state.taskCourseFilter !== 'all') list = list.filter(t => t.courseId === state.taskCourseFilter);
+
+      list.sort((a, b) => Number(a.done) - Number(b.done) || String(a.due || '9999').localeCompare(String(b.due || '9999')));
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-10 text-center">
+            <i data-lucide="clipboard-check" class="w-8 h-8 text-slate-400 mx-auto mb-2"></i>
+            <p class="font-bold text-sm">لا توجد واجبات في هذا العرض</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">اضغط «واجب جديد» لإضافة واجب أو تقرير معمل وموعد تسليمه.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = list.map(t => {
+          const course = getCourseById(t.courseId);
+          const pr = getPriorityMeta(t.priority);
+          return `
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-start gap-3 ${t.done ? 'opacity-70' : ''}">
+              <button type="button" data-toggle-task="${t.id}" aria-label="تبديل حالة الواجب" class="mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${t.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600 hover:border-teal-500'}">
+                ${t.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+              </button>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="font-bold text-sm ${t.done ? 'line-through text-slate-500' : ''}">${escapeHtml(t.title)}</h4>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${course.badge}">${escapeHtml(course.code)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${pr.cls}">${pr.label}</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 inline-flex items-center gap-1">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                  التسليم: ${escapeHtml(formatDateAr(t.due))}
+                </p>
+                ${t.notes ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 bg-slate-50 dark:bg-slate-800/60 p-2 rounded-lg">${escapeHtml(t.notes)}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-edit-task="${t.id}" aria-label="تعديل" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-delete-task="${t.id}" aria-label="حذف" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('coursesGrid');
+      grid.innerHTML = COURSES.map(c => {
+        const noteData = state.courseNotes[c.id] || { nextTopic: '', notes: '' };
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-extrabold text-base">${escapeHtml(c.code)}</h3>
+                  ${c.hasLab ? '<span class="px-2 py-0.5 text-[10px] rounded-full font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300">+ معمل الاثنين</span>' : ''}
+                </div>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(c.nameAr)}</p>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${c.badge}">${escapeHtml(c.room.split(' ')[0])}</span>
+            </div>
+
+            <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+              <p><strong class="font-bold">المحاضر:</strong> ${escapeHtml(c.lecturer)}</p>
+              <p><strong class="font-bold">المحتوى:</strong> ${escapeHtml(c.summary)}</p>
+              <p class="text-teal-700 dark:text-teal-400"><strong class="font-bold">نصيحة حاسم:</strong> ${escapeHtml(c.tip)}</p>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2 mt-auto">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">عنوان المحاضرة القادمة</label>
+                <input type="text" data-course-topic="${c.id}" value="${escapeHtml(noteData.nextTopic)}" placeholder="اكتب عنوان درس بكرة هنا..." class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">ملاحظاتك الخاصة</label>
+                <textarea rows="2" data-course-note="${c.id}" placeholder="أين وصلت أو نقاط تحتاج مراجعة..." class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">${escapeHtml(noteData.notes)}</textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" data-open-lec-notes="${c.id}" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition cursor-pointer">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                  ملاحظات وصور السبورة (${(state.lectureNotes[c.id] || []).length})
+                </button>
+                <button type="button" data-copy-course="${c.id}" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-bold transition cursor-pointer">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  نسخ طلب شرح
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openTaskModal(taskId = null) {
+      const modal = document.getElementById('taskModal');
+      const form = document.getElementById('taskForm');
+      form.reset();
+      document.getElementById('taskEditId').value = '';
+      if (taskId) {
+        const t = state.tasks.find(x => x.id === taskId);
+        if (t) {
+          document.getElementById('modalTitle').textContent = 'تعديل الواجب';
+          document.getElementById('taskEditId').value = t.id;
+          document.getElementById('taskTitle').value = t.title;
+          document.getElementById('taskCourse').value = t.courseId;
+          document.getElementById('taskDue').value = t.due || '';
+          document.getElementById('taskPriority').value = t.priority || 'medium';
+          document.getElementById('taskNotes').value = t.notes || '';
+        }
+      } else {
+        document.getElementById('modalTitle').textContent = 'إضافة واجب جديد';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('taskTitle').focus();
+    }
+
+    function closeTaskModal() {
+      const modal = document.getElementById('taskModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function populateCourseSelects() {
+      const taskCourse = document.getElementById('taskCourse');
+      const taskCourseFilter = document.getElementById('taskCourseFilter');
+      COURSES.forEach(c => {
+        taskCourse.insertAdjacentHTML('beforeend', `<option value="${c.id}">${escapeHtml(c.code)} — ${escapeHtml(c.nameAr)}</option>`);
+        taskCourseFilter.insertAdjacentHTML('beforeend', `<option value="${c.id}">${escapeHtml(c.code)}</option>`);
+      });
+    }
+
+    function rerenderAll() {
+      renderOverview();
+      renderSchedule();
+      renderTasks();
+      renderCourses();
+    }
+
+    function initTheme() {
+      const saved = safeLoad(STORAGE_KEYS.theme, 'light');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        safeSave(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+      });
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.addEventListener('click', e => {
+        const goTab = e.target.closest('[data-go-tab]');
+        if (goTab) {
+          switchTab(goTab.dataset.goTab);
+          return;
+        }
+
+        const dayBtn = e.target.closest('[data-day]');
+        if (dayBtn) {
+          state.selectedDay = dayBtn.dataset.day;
+          renderSchedule();
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-toggle-task]');
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.toggleTask;
+          const t = state.tasks.find(x => x.id === id);
+          if (t) {
+            t.done = !t.done;
+            safeSave(STORAGE_KEYS.tasks, state.tasks);
+            renderOverview();
+            renderTasks();
+            updateNotifUI();
+            showToast(t.done ? 'أحسنت! تم تعليم الواجب كمكتمل' : 'تمت إعادة الواجب إلى القائمة المعلّقة');
+          }
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-edit-task]');
+        if (editBtn) {
+          openTaskModal(editBtn.dataset.editTask);
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-delete-task]');
+        if (delBtn) {
+          const id = delBtn.dataset.deleteTask;
+          state.tasks = state.tasks.filter(x => x.id !== id);
+          safeSave(STORAGE_KEYS.tasks, state.tasks);
+          renderOverview();
+          renderTasks();
+          updateNotifUI();
+          showToast('تم حذف الواجب');
+          return;
+        }
+
+        const copyCourseBtn = e.target.closest('[data-copy-course]');
+        if (copyCourseBtn) {
+          const id = copyCourseBtn.dataset.copyCourse;
+          const c = getCourseById(id);
+          const data = state.courseNotes[id] || {};
+          const topic = data.nextTopic ? data.nextTopic.trim() : '';
+          const msg = topic
+            ? `حاسم، عنوان محاضرتي القادمة في مادة ${c.code} (${c.nameAr}) هو: "${topic}". أعطني ملخصاً سريعاً ومقطع يوتيوب مطابقاً لهذا العنوان.`
+            : `حاسم، جهّز لي نبذة سريعة ومقطع يوتيوب تأسيسي لمادة ${c.code} (${c.nameAr}).`;
+          copyText(msg, 'تم نسخ الطلب — الصقه في الدردشة مع حاسم!');
+        }
+      });
+
+      document.getElementById('coursesGrid').addEventListener('input', e => {
+        const topicEl = e.target.closest('[data-course-topic]');
+        if (topicEl) {
+          const id = topicEl.dataset.courseTopic;
+          state.courseNotes[id] = state.courseNotes[id] || { nextTopic: '', notes: '' };
+          state.courseNotes[id].nextTopic = topicEl.value;
+          safeSave(STORAGE_KEYS.courseNotes, state.courseNotes);
+        }
+        const noteEl = e.target.closest('[data-course-note]');
+        if (noteEl) {
+          const id = noteEl.dataset.courseNote;
+          state.courseNotes[id] = state.courseNotes[id] || { nextTopic: '', notes: '' };
+          state.courseNotes[id].notes = noteEl.value;
+          safeSave(STORAGE_KEYS.courseNotes, state.courseNotes);
+        }
+      });
+
+      document.querySelectorAll('.task-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.taskFilter = btn.dataset.filter;
+          document.querySelectorAll('.task-filter-btn').forEach(b => {
+            const active = b.dataset.filter === state.taskFilter;
+            b.className = `task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+              active
+                ? 'bg-slate-900 text-white dark:bg-teal-600'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+            }`;
+          });
+          renderTasks();
+        });
+      });
+
+      document.getElementById('taskCourseFilter').addEventListener('change', e => {
+        state.taskCourseFilter = e.target.value;
+        renderTasks();
+      });
+
+      document.getElementById('openAddTaskTop').addEventListener('click', () => openTaskModal());
+      document.getElementById('openAddTaskBtn').addEventListener('click', () => openTaskModal());
+      document.getElementById('closeTaskModal').addEventListener('click', closeTaskModal);
+      document.getElementById('cancelTaskBtn').addEventListener('click', closeTaskModal);
+      document.getElementById('taskModal').addEventListener('click', e => {
+        if (e.target.id === 'taskModal') closeTaskModal();
+      });
+
+      document.getElementById('taskForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const editId = document.getElementById('taskEditId').value;
+        const payload = {
+          title: document.getElementById('taskTitle').value.trim(),
+          courseId: document.getElementById('taskCourse').value,
+          due: document.getElementById('taskDue').value,
+          priority: document.getElementById('taskPriority').value,
+          notes: document.getElementById('taskNotes').value.trim()
+        };
+        if (!payload.title) return;
+
+        if (editId) {
+          const idx = state.tasks.findIndex(x => x.id === editId);
+          if (idx !== -1) state.tasks[idx] = { ...state.tasks[idx], ...payload };
+          showToast('تم تحديث الواجب بنجاح');
+        } else {
+          state.tasks.unshift({
+            id: 't_' + Date.now(),
+            done: false,
+            ...payload
+          });
+          showToast('تمت إضافة الواجب بنجاح');
+        }
+        safeSave(STORAGE_KEYS.tasks, state.tasks);
+        closeTaskModal();
+        renderOverview();
+        renderTasks();
+        updateNotifUI();
+      });
+
+      document.getElementById('copyCheckinBtn').addEventListener('click', () => {
+        const info = getTomorrowInfo();
+        const pending = state.tasks.filter(t => !t.done);
+        const classLines = info.classes.map(c => `- ${c.title} (${c.time})`).join('\n');
+        const taskLines = pending.length
+          ? pending.map(t => `- ${t.title} [${getCourseById(t.courseId).code}] تسليم: ${t.due || 'غير محدد'}`).join('\n')
+          : '- لا توجد واجبات معلّقة حالياً';
+        const msg = `حاسم، هذا ملخصي اليومي:\nمحاضرات يوم ${info.targetDay}:\n${classLines}\n\nالواجبات المعلّقة:\n${taskLines}\n\nجهّز لي خطة مراجعة سريعة لليوم!`;
+        copyText(msg, 'تم نسخ ملخص اليوم — الصقه في الدردشة مع حاسم!');
+      });
+    }
+
+    function getActiveNotifications() {
+      const alerts = [];
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const pending = state.tasks.filter(t => !t.done);
+
+      pending.forEach(t => {
+        const course = getCourseById(t.courseId);
+        if (!t.due) {
+          alerts.push({
+            id: 'task_' + t.id,
+            level: 'info',
+            title: `واجب معلّق: ${t.title}`,
+            desc: `${course.code} — بدون موعد تسليم محدد (أضف التاريخ للتذكير الأدق).`
+          });
+          return;
+        }
+        const [y, m, d] = t.due.split('-').map(Number);
+        const dueDate = new Date(y, m - 1, d);
+        const diffDays = Math.round((dueDate - today) / (1000 * 60 * 60 * 24));
+        if (diffDays < 0) {
+          alerts.push({
+            id: 'overdue_' + t.id,
+            level: 'urgent',
+            title: `متأخر: ${t.title}`,
+            desc: `${course.code} — كان موعد التسليم ${formatDateAr(t.due)}!`
+          });
+        } else if (diffDays === 0) {
+          alerts.push({
+            id: 'today_' + t.id,
+            level: 'urgent',
+            title: `تسليم اليوم: ${t.title}`,
+            desc: `${course.code} — لا تنسَ تسليم الواجب اليوم.`
+          });
+        } else if (diffDays === 1) {
+          alerts.push({
+            id: 'tomorrow_' + t.id,
+            level: 'warn',
+            title: `تسليم غداً: ${t.title}`,
+            desc: `${course.code} — الموعد غداً (${formatDateAr(t.due)}).`
+          });
+        } else if (diffDays <= 3) {
+          alerts.push({
+            id: 'soon_' + t.id,
+            level: 'info',
+            title: `قريب (بعد ${diffDays} أيام): ${t.title}`,
+            desc: `${course.code} — التسليم في ${formatDateAr(t.due)}.`
+          });
+        }
+      });
+
+      const info = getTomorrowInfo();
+      alerts.push({
+        id: 'review_reminder',
+        level: 'info',
+        title: `تذكير المراجعة العصرية (4:00 م)`,
+        desc: `استعد لمحاضرات يوم ${info.targetDay} (${info.classes.length} ${info.classes.length === 1 ? 'فترة' : 'فترات'}).`
+      });
+      return alerts;
+    }
+
+    function updateNotifUI() {
+      const alerts = getActiveNotifications();
+      const badge = document.getElementById('notifBadge');
+      const count = alerts.filter(a => a.id !== 'review_reminder').length;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const listEl = document.getElementById('notifListContainer');
+      if (listEl) {
+        listEl.innerHTML = alerts.map(a => {
+          const styleCls = a.level === 'urgent'
+            ? 'border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200'
+            : a.level === 'warn'
+            ? 'border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200'
+            : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200';
+          return `
+            <div class="p-3 rounded-xl border ${styleCls}">
+              <p class="text-xs font-bold">${escapeHtml(a.title)}</p>
+              <p class="text-[11px] opacity-85 mt-0.5">${escapeHtml(a.desc)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const permEl = document.getElementById('notifPermissionStatus');
+      const btnEl = document.getElementById('enableBrowserNotifBtn');
+      if (permEl && btnEl) {
+        if (typeof Notification === 'undefined') {
+          permEl.textContent = 'متصفحك الحالي لا يدعم إشعارات سطح المكتب هنا؛ استخدم التنبيهات الداخلية وتصدير (.ics).';
+          btnEl.textContent = 'غير مدعوم';
+          btnEl.disabled = true;
+          btnEl.classList.add('opacity-50');
+        } else if (Notification.permission === 'granted') {
+          permEl.textContent = 'الإشعارات مفعّلة ✓ ستصلك تنبيهات الواجبات وموعد 4:00 عصراً أثناء فتح الموقع.';
+          btnEl.textContent = 'مفعّل';
+        } else if (Notification.permission === 'denied') {
+          permEl.textContent = 'الإشعارات محظورة من المتصفح — فعّلها من إعدادات الموقع في المتصفح.';
+          btnEl.textContent = 'محظور';
+        } else {
+          permEl.textContent = 'اضغط لتفعيل تنبيهات الواجبات وموعد المراجعة (4:00 عصراً) أثناء فتح الموقع.';
+          btnEl.textContent = 'تفعيل';
+        }
+      }
+    }
+
+    function sendBrowserNotification(title, body) {
+      try {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          new Notification(title, { body });
+          return true;
+        }
+      } catch (e) {
+        // ignore if blocked in sandbox
+      }
+      return false;
+    }
+
+    function checkScheduledAlerts() {
+      const now = new Date();
+      const day = now.getDay(); // 0=Sun..6=Sat
+      const isStudyPrepDay = [0, 1, 2, 3, 6].includes(day);
+      const hh = now.getHours();
+      const mm = now.getMinutes();
+      const todayKey = now.toISOString().slice(0, 10);
+
+      if (isStudyPrepDay && hh === 16 && mm === 0) {
+        const flag = 'hasim_notified_4pm_' + todayKey;
+        if (!safeLoad(flag, false)) {
+          safeSave(flag, true);
+          const info = getTomorrowInfo();
+          sendBrowserNotification('حاسم: وقت المراجعة اليومية', `استعد لمحاضرات يوم ${info.targetDay} وتابع واجباتك المفتوحة.`);
+          showToast('تذكير: حان وقت المراجعة اليومية (4:00 عصراً)!');
+        }
+      }
+    }
+
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportTasksToIcs() {
+      const pending = state.tasks.filter(t => !t.done && t.due);
+      if (pending.length === 0) {
+        showToast('أضف واجباً بتاريخ تسليم محدد أولاً لتصديره');
+        return;
+      }
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Hasim Dashboard//AR'
+      ];
+      pending.forEach(t => {
+        const c = getCourseById(t.courseId);
+        const dt = t.due.replace(/-/g, '');
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${t.id}@hasim-dashboard`);
+        lines.push(`DTSTART:${dt}T090000`);
+        lines.push(`DTEND:${dt}T100000`);
+        lines.push(`SUMMARY:واجب: ${t.title} (${c.code})`);
+        lines.push(`DESCRIPTION:${(t.notes || 'تسليم واجب دراسي').replace(/\n/g, ' ')}`);
+        lines.push('BEGIN:VALARM');
+        lines.push('TRIGGER:-P1D');
+        lines.push('ACTION:DISPLAY');
+        lines.push(`DESCRIPTION:تذكير بحل الواجب: ${t.title}`);
+        lines.push('END:VALARM');
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+      downloadBlob(lines.join('\r\n'), 'hasim_homework_reminders.ics', 'text/calendar;charset=utf-8');
+      showToast('تم تصدير تذكيرات الواجبات للتقويم (.ics)');
+    }
+
+    function bindExtraModals() {
+      const notifModal = document.getElementById('notifModal');
+      const dlModal = document.getElementById('downloadModal');
+
+      document.getElementById('openNotifBtn').addEventListener('click', () => {
+        updateNotifUI();
+        notifModal.classList.remove('hidden');
+        notifModal.classList.add('flex');
+        lucide.createIcons();
+      });
+      document.getElementById('closeNotifModal').addEventListener('click', () => {
+        notifModal.classList.add('hidden');
+        notifModal.classList.remove('flex');
+      });
+      notifModal.addEventListener('click', e => {
+        if (e.target.id === 'notifModal') {
+          notifModal.classList.add('hidden');
+          notifModal.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('openDownloadBtn').addEventListener('click', () => {
+        dlModal.classList.remove('hidden');
+        dlModal.classList.add('flex');
+        lucide.createIcons();
+      });
+      document.getElementById('closeDownloadModal').addEventListener('click', () => {
+        dlModal.classList.add('hidden');
+        dlModal.classList.remove('flex');
+      });
+      dlModal.addEventListener('click', e => {
+        if (e.target.id === 'downloadModal') {
+          dlModal.classList.add('hidden');
+          dlModal.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('enableBrowserNotifBtn').addEventListener('click', async () => {
+        if (typeof Notification === 'undefined') {
+          showToast('المتصفح الحالي لا يدعم إشعارات النظام هنا');
+          return;
+        }
+        try {
+          const res = await Notification.requestPermission();
+          updateNotifUI();
+          if (res === 'granted') {
+            sendBrowserNotification('حاسم', 'تم تفعيل إشعارات الواجبات وموعد المراجعة بنجاح!');
+            showToast('تم تفعيل الإشعارات بنجاح');
+          } else {
+            showToast('لم يتم منح إذن الإشعارات');
+          }
+        } catch (e) {
+          showToast('افتح الملف بعد تنزيله في المتصفح لتفعيل الإذن');
+        }
+      });
+
+      document.getElementById('testNotifBtn').addEventListener('click', () => {
+        const sent = sendBrowserNotification('حاسم — تنبيه تجريبي', 'إشعاراتك تعمل! وين وصلت في واجباتك اليوم؟');
+        showToast(sent ? 'تم إرسال التنبيه التجريبي إلى المتصفح' : 'تنبيه حاسم التجريبي: وين وصلت في واجباتك اليوم؟');
+      });
+
+      document.getElementById('exportIcsBtn').addEventListener('click', exportTasksToIcs);
+
+      document.getElementById('downloadHtmlFileBtn').addEventListener('click', () => {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        downloadBlob(htmlContent, 'hasim_dashboard.html', 'text/html;charset=utf-8');
+        showToast('بدأ تنزيل ملف hasim_dashboard.html');
+      });
+
+      document.getElementById('exportBackupBtn').addEventListener('click', () => {
+        const payload = {
+          tasks: state.tasks,
+          courseNotes: state.courseNotes,
+          schedule: state.schedule,
+          lectureNotes: state.lectureNotes,
+          exportedAt: new Date().toISOString()
+        };
+        downloadBlob(JSON.stringify(payload, null, 2), 'hasim_backup.json', 'application/json;charset=utf-8');
+        showToast('تم حفظ نسخة احتياطية من واجباتك وملاحظاتك');
+      });
+
+      document.getElementById('importBackupInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+            if (parsed.courseNotes && typeof parsed.courseNotes === 'object') state.courseNotes = parsed.courseNotes;
+            if (Array.isArray(parsed.schedule)) state.schedule = parsed.schedule;
+            if (parsed.lectureNotes && typeof parsed.lectureNotes === 'object') state.lectureNotes = parsed.lectureNotes;
+            safeSave(STORAGE_KEYS.tasks, state.tasks);
+            safeSave(STORAGE_KEYS.courseNotes, state.courseNotes);
+            safeSave(STORAGE_KEYS.schedule, state.schedule);
+            safeSave(STORAGE_KEYS.lectureNotes, state.lectureNotes);
+            rerenderAll();
+            updateNotifUI();
+            showToast('تم استيراد بياناتك بنجاح!');
+          } catch (err) {
+            showToast('الملف غير صالح للاستيراد');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+    }
+
+    function getGeminiKey() {
+      try {
+        return localStorage.getItem(STORAGE_KEYS.apiKey) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function updateApiKeyStatus() {
+      const key = getGeminiKey();
+      const statusEl = document.getElementById('apiKeyStatus');
+      const inputEl = document.getElementById('geminiApiKeyInput');
+      if (inputEl && key && !inputEl.value) inputEl.value = key;
+      if (statusEl) {
+        statusEl.textContent = key
+          ? 'المفتاح محفوظ محلياً ✓ — سيتم الرد بالذكاء الاصطناعي مباشرة عند الإرسال.'
+          : 'لم يُضف مفتاح بعد: عند الإرسال سيجهّز لك حاسم رابط بحث يوتيوب ذكياً + سؤالاً جاهزاً للنسخ.';
+      }
+    }
+
+    function renderAiTab() {
+      const select = document.getElementById('aiCourseSelect');
+      if (select && select.options.length === 0) {
+        COURSES.forEach(c => {
+          select.insertAdjacentHTML('beforeend', `<option value="${c.id}">${escapeHtml(c.code)} — ${escapeHtml(c.nameAr)}</option>`);
+        });
+      }
+      if (select) select.value = state.selectedAiCourse;
+      const c = getCourseById(state.selectedAiCourse);
+      const lbl = document.getElementById('aiActiveCourseLabel');
+      if (lbl) lbl.textContent = `محادثة حاسم — ${c.code} (${c.nameAr})`;
+
+      const matEl = document.getElementById('aiCourseMaterialText');
+      if (matEl) matEl.value = state.materials[state.selectedAiCourse] || '';
+
+      renderAiMessages();
+      updateApiKeyStatus();
+    }
+
+    function renderAiMessages() {
+      const box = document.getElementById('aiChatMessages');
+      if (!box) return;
+      if (state.aiChat.length === 0) {
+        box.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+            <p class="font-bold text-slate-800 dark:text-slate-100">أهلاً بك في «اسأل حاسم»!</p>
+            <p>1. اختر المادة واكتب عنوان الدرس في الجانب ثم اضغط <strong>«ابحث في يوتيوب»</strong> للوصول الفوري لمقاطع مطابقة.</p>
+            <p>2. الصق أو ارفع نصوص ملازمك لكل مادة لتكون محفوظة كمرجع ثابت.</p>
+            <p>3. أضف مفتاح <strong>Gemini API</strong> من الأعلى ليرد عليك الذكاء الاصطناعي مباشرة داخل الموقع، أو استخدم وضع التجهيز الفوري بدون مفتاح.</p>
+          </div>
+        `;
+        return;
+      }
+      box.innerHTML = state.aiChat.map(m => {
+        const isUser = m.role === 'user';
+        return `
+          <div class="flex ${isUser ? 'justify-start' : 'justify-end'}">
+            <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${
+              isUser
+                ? 'bg-teal-600 text-white'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700'
+            }">${escapeHtml(m.text)}${m.ytUrl ? `<div class="mt-2"><a href="${escapeHtml(m.ytUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold hover:bg-rose-700">فتح بحث يوتيوب المطابق</a></div>` : ''}</div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function buildYouTubeSearchUrl(course, topic) {
+      const q = `${course.code} ${course.nameAr} ${topic || 'مقدمة وشرح'} شرح`;
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+    }
+
+    async function handleAiSubmit(promptText) {
+      const c = getCourseById(state.selectedAiCourse);
+      const topic = (document.getElementById('aiLessonTopic').value || '').trim();
+      const material = (state.materials[state.selectedAiCourse] || '').trim();
+      const ytUrl = buildYouTubeSearchUrl(c, topic || promptText);
+
+      state.aiChat.push({ role: 'user', text: promptText });
+      safeSave(STORAGE_KEYS.aiChat, state.aiChat);
+      renderAiMessages();
+
+      const key = getGeminiKey();
+      if (!key) {
+        const reply = [
+          `تم تجهيز طلبك لمادة ${c.code} (${c.nameAr})${topic ? ' — درس: ' + topic : ''}.`,
+          material ? '✓ تم تضمين نصوص الملزمة المحفوظة للمادة.' : 'ملاحظة: يمكنك لصق ملزمة المادة في الجانب لزيادة دقة الشرح.',
+          '',
+          'لتفعيل الرد المباشر بالذكاء الاصطناعي داخل هذا الموقع، أضف مفتاح Gemini API من زر «إعداد مفتاح Gemini API» بالأعلى.',
+          'وحتى ذلك الحين، اضغط الزر أدناه لفتح بحث يوتيوب مطابق مباشرة لهذا العنوان.'
+        ].join('\n');
+        state.aiChat.push({ role: 'assistant', text: reply, ytUrl });
+        safeSave(STORAGE_KEYS.aiChat, state.aiChat);
+        renderAiMessages();
+        return;
+      }
+
+      const sendBtn = document.getElementById('aiSendBtn');
+      sendBtn.disabled = true;
+      sendBtn.classList.add('opacity-60');
+      state.aiChat.push({ role: 'assistant', text: 'جارٍ التفكير والإجابة من حاسم...' });
+      renderAiMessages();
+
+      const systemContext = `أنت "حاسم"، مساعد دراسي ذكي وودود لطالب مستوى ثاني هندسة كهربائية وإلكترونية بجامعة حضرموت.
+المادة الحالية: ${c.code} (${c.nameAr}) — المحاضر: ${c.lecturer} — القاعة: ${c.room}.
+${topic ? 'عنوان الدرس الحالي: ' + topic : ''}
+${material ? 'مقتطفات الملزمة والمصادر التي أضافها الطالب:\n' + material.slice(0, 6000) : ''}
+أجب بالعربية بشكل واضح ومرتب ومختصر مع نقاط عملية تساعد على الفهم والاستعداد للمحاضرة.`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: `${systemContext}
+
+سؤال الطالب:
+${promptText}` }] }]
+          })
+        });
+        const data = await res.json();
+        state.aiChat.pop();
+        if (!res.ok || data.error) {
+          const errMsg = data?.error?.message || 'تعذر الاتصال بخدمة Gemini API.';
+          state.aiChat.push({ role: 'assistant', text: `خطأ: ${errMsg}\nتأكد من صحة المفتاح واتصالك بالإنترنت.`, ytUrl });
+        } else {
+          const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'لم يصل نص إجابة.';
+          state.aiChat.push({ role: 'assistant', text: answer, ytUrl });
+        }
+      } catch (err) {
+        state.aiChat.pop();
+        state.aiChat.push({ role: 'assistant', text: 'تعذر الاتصال المباشر الآن (تأكد من الاتصال بالإنترنت ومن فتح الملف في متصفح عادي). يمكنك استخدام زر بحث يوتيوب أدناه.', ytUrl });
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.classList.remove('opacity-60');
+        safeSave(STORAGE_KEYS.aiChat, state.aiChat);
+        renderAiMessages();
+      }
+    }
+
+    function bindAiTab() {
+      document.getElementById('toggleApiSettingsBtn').addEventListener('click', () => {
+        document.getElementById('apiSettingsPanel').classList.toggle('hidden');
+        updateApiKeyStatus();
+      });
+
+      document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
+        const val = document.getElementById('geminiApiKeyInput').value.trim();
+        try {
+          localStorage.setItem(STORAGE_KEYS.apiKey, val);
+          updateApiKeyStatus();
+          showToast(val ? 'تم حفظ مفتاح Gemini API محلياً' : 'تم تفريغ المفتاح');
+        } catch (e) {
+          showToast('تعذر حفظ المفتاح محلياً');
+        }
+      });
+
+      document.getElementById('clearApiKeyBtn').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEYS.apiKey); } catch (e) {}
+        document.getElementById('geminiApiKeyInput').value = '';
+        updateApiKeyStatus();
+        showToast('تم حذف المفتاح');
+      });
+
+      document.getElementById('aiCourseSelect').addEventListener('change', e => {
+        state.selectedAiCourse = e.target.value;
+        renderAiTab();
+      });
+
+      document.getElementById('smartYoutubeBtn').addEventListener('click', () => {
+        const c = getCourseById(state.selectedAiCourse);
+        const topic = (document.getElementById('aiLessonTopic').value || '').trim();
+        const url = buildYouTubeSearchUrl(c, topic);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('saveMaterialBtn').addEventListener('click', () => {
+        const txt = document.getElementById('aiCourseMaterialText').value;
+        state.materials[state.selectedAiCourse] = txt;
+        safeSave(STORAGE_KEYS.materials, state.materials);
+        showToast('تم حفظ مصادر وملزمة هذه المادة!');
+      });
+
+      document.getElementById('uploadMaterialInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const content = String(reader.result || '');
+          const existing = state.materials[state.selectedAiCourse] || '';
+          const combined = existing ? existing + '\n\n' + content : content;
+          state.materials[state.selectedAiCourse] = combined;
+          safeSave(STORAGE_KEYS.materials, state.materials);
+          document.getElementById('aiCourseMaterialText').value = combined;
+          showToast('تمت إضافة محتوى الملف النصي للمادة!');
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('clearAiChatBtn').addEventListener('click', () => {
+        state.aiChat = [];
+        safeSave(STORAGE_KEYS.aiChat, state.aiChat);
+        renderAiMessages();
+        showToast('تم مسح المحادثة');
+      });
+
+      document.getElementById('aiChatForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('aiPromptInput');
+        const txt = input.value.trim();
+        if (!txt) return;
+        input.value = '';
+        handleAiSubmit(txt);
+      });
+    }
+
+    function compressImageFile(file, maxDim = 960, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = String(reader.result);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openSchedModal(schedId = null) {
+      const modal = document.getElementById('schedModal');
+      const form = document.getElementById('schedForm');
+      const sel = document.getElementById('schedCourse');
+      if (sel.options.length === 0) {
+        COURSES.forEach(c => {
+          sel.insertAdjacentHTML('beforeend', `<option value="${c.id}">${escapeHtml(c.code)} — ${escapeHtml(c.nameAr)}</option>`);
+        });
+      }
+      form.reset();
+      document.getElementById('schedEditId').value = '';
+      if (schedId) {
+        const item = state.schedule.find(x => x.id === schedId);
+        if (item) {
+          document.getElementById('schedModalTitle').textContent = 'تعديل المحاضرة';
+          document.getElementById('schedEditId').value = item.id;
+          document.getElementById('schedDay').value = item.day;
+          document.getElementById('schedType').value = item.type || 'نظري';
+          document.getElementById('schedCourse').value = item.courseId || COURSES[0].id;
+          document.getElementById('schedTitle').value = item.title;
+          document.getElementById('schedSubtitle').value = item.subtitle || '';
+          document.getElementById('schedTime').value = item.time;
+          document.getElementById('schedRoom').value = item.room;
+          document.getElementById('schedLecturer').value = item.lecturer || '';
+        }
+      } else {
+        document.getElementById('schedModalTitle').textContent = 'إضافة محاضرة للجدول';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeSchedModal() {
+      const modal = document.getElementById('schedModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderPendingPhotos() {
+      const box = document.getElementById('lecPendingPhotosPreview');
+      if (!box) return;
+      if (state.pendingPhotos.length === 0) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = state.pendingPhotos.map((src, idx) => `
+        <div class="relative w-16 h-16 rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600">
+          <img src="${src}" alt="معاينة" class="w-full h-full object-cover" />
+          <button type="button" data-remove-pending-photo="${idx}" aria-label="إزالة" class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center cursor-pointer">×</button>
+        </div>
+      `).join('');
+    }
+
+    function renderLectureNotesList(courseId) {
+      const listEl = document.getElementById('lecNotesList');
+      const notes = state.lectureNotes[courseId] || [];
+      if (notes.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-6 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 text-xs">
+            لا توجد ملاحظات أو صور سبورة محفوظة لهذه المادة بعد.
+          </div>
+        `;
+        return;
+      }
+      listEl.innerHTML = notes.map(n => `
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h5 class="font-bold text-sm">${escapeHtml(n.title)}</h5>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(formatDateAr(n.date))}</p>
+            </div>
+            <button type="button" data-delete-lec-note="${escapeHtml(n.id)}" data-note-course="${escapeHtml(courseId)}" aria-label="حذف الملاحظة" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+          ${n.body ? `<p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(n.body)}</p>` : ''}
+          ${(n.photos && n.photos.length) ? `
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${n.photos.map(src => `<button type="button" data-view-photo="${src}" class="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:opacity-90 cursor-pointer"><img src="${src}" alt="صورة السبورة" class="w-full h-full object-cover" /></button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openLectureNotesModal(courseId) {
+      const c = getCourseById(courseId);
+      state.pendingPhotos = [];
+      document.getElementById('lecNoteForm').reset();
+      document.getElementById('lecCourseId').value = courseId;
+      document.getElementById('lecNoteDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('lecModalTitle').textContent = `دفتر ${c.code} — ${c.nameAr}`;
+      document.getElementById('lecModalSub').textContent = `المحاضر: ${c.lecturer} • القاعة: ${c.room}`;
+      renderPendingPhotos();
+      renderLectureNotesList(courseId);
+      const modal = document.getElementById('lectureNoteModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeLectureNotesModal() {
+      const modal = document.getElementById('lectureNoteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function bindScheduleAndNotes() {
+      document.getElementById('openAddSchedBtn').addEventListener('click', () => openSchedModal());
+      document.getElementById('resetSchedBtn').addEventListener('click', () => {
+        state.schedule = DEFAULT_SCHEDULE.map(x => ({ ...x }));
+        safeSave(STORAGE_KEYS.schedule, state.schedule);
+        renderSchedule();
+        renderOverview();
+        showToast('تمت استعادة الجدول الدراسي الافتراضي');
+      });
+      document.getElementById('closeSchedModal').addEventListener('click', closeSchedModal);
+      document.getElementById('cancelSchedBtn').addEventListener('click', closeSchedModal);
+      document.getElementById('schedModal').addEventListener('click', e => {
+        if (e.target.id === 'schedModal') closeSchedModal();
+      });
+
+      document.getElementById('schedForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const editId = document.getElementById('schedEditId').value;
+        const payload = {
+          day: document.getElementById('schedDay').value,
+          type: document.getElementById('schedType').value,
+          courseId: document.getElementById('schedCourse').value,
+          title: document.getElementById('schedTitle').value.trim(),
+          subtitle: document.getElementById('schedSubtitle').value.trim(),
+          time: document.getElementById('schedTime').value.trim(),
+          room: document.getElementById('schedRoom').value.trim(),
+          lecturer: document.getElementById('schedLecturer').value.trim() || 'غير محدد'
+        };
+        if (!payload.title || !payload.time || !payload.room) return;
+        if (editId) {
+          const idx = state.schedule.findIndex(x => x.id === editId);
+          if (idx !== -1) state.schedule[idx] = { ...state.schedule[idx], ...payload };
+          showToast('تم تعديل المحاضرة وحفظها!');
+        } else {
+          state.schedule.push({ id: 's_' + Date.now(), ...payload });
+          showToast('تمت إضافة المحاضرة إلى الجدول!');
+        }
+        safeSave(STORAGE_KEYS.schedule, state.schedule);
+        closeSchedModal();
+        renderSchedule();
+        renderOverview();
+      });
+
+      document.getElementById('closeLecModal').addEventListener('click', closeLectureNotesModal);
+      document.getElementById('lectureNoteModal').addEventListener('click', e => {
+        if (e.target.id === 'lectureNoteModal') closeLectureNotesModal();
+      });
+      document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+        document.getElementById('photoLightbox').classList.add('hidden');
+        document.getElementById('photoLightbox').classList.remove('flex');
+      });
+      document.getElementById('photoLightbox').addEventListener('click', e => {
+        if (e.target.id === 'photoLightbox') {
+          e.target.classList.add('hidden');
+          e.target.classList.remove('flex');
+        }
+      });
+
+      const handlePhotoPick = async (files) => {
+        if (!files || !files.length) return;
+        for (const f of Array.from(files)) {
+          try {
+            const dataUrl = await compressImageFile(f);
+            state.pendingPhotos.push(dataUrl);
+          } catch (err) {
+            showToast('تعذرت قراءة إحدى الصور');
+          }
+        }
+        renderPendingPhotos();
+        showToast('تم تجهيز صورة السبورة للإرفاق ✓');
+      };
+
+      document.getElementById('lecCameraInput').addEventListener('change', e => {
+        handlePhotoPick(e.target.files);
+        e.target.value = '';
+      });
+      document.getElementById('lecGalleryInput').addEventListener('change', e => {
+        handlePhotoPick(e.target.files);
+        e.target.value = '';
+      });
+
+      document.getElementById('lecNoteForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const courseId = document.getElementById('lecCourseId').value;
+        const title = document.getElementById('lecNoteTitle').value.trim();
+        if (!title) return;
+        const entry = {
+          id: 'ln_' + Date.now(),
+          title,
+          date: document.getElementById('lecNoteDate').value || new Date().toISOString().slice(0, 10),
+          body: document.getElementById('lecNoteBody').value.trim(),
+          photos: [...state.pendingPhotos]
+        };
+        state.lectureNotes[courseId] = state.lectureNotes[courseId] || [];
+        state.lectureNotes[courseId].unshift(entry);
+        try {
+          localStorage.setItem(STORAGE_KEYS.lectureNotes, JSON.stringify(state.lectureNotes));
+          showToast('تم حفظ الملاحظة وصور السبورة داخل المادة!');
+        } catch (err) {
+          showToast('الذاكرة ممتلئة — احذف بعض الصور القديمة أو احفظ نسخة احتياطية.');
+        }
+        state.pendingPhotos = [];
+        document.getElementById('lecNoteForm').reset();
+        document.getElementById('lecNoteDate').value = new Date().toISOString().slice(0, 10);
+        renderPendingPhotos();
+        renderLectureNotesList(courseId);
+        renderCourses();
+      });
+
+      document.addEventListener('click', e => {
+        const editSched = e.target.closest('[data-edit-sched]');
+        if (editSched) { openSchedModal(editSched.dataset.editSched); return; }
+
+        const delSched = e.target.closest('[data-delete-sched]');
+        if (delSched) {
+          state.schedule = state.schedule.filter(x => x.id !== delSched.dataset.deleteSched);
+          safeSave(STORAGE_KEYS.schedule, state.schedule);
+          renderSchedule();
+          renderOverview();
+          showToast('تم حذف المحاضرة من الجدول');
+          return;
+        }
+
+        const openLec = e.target.closest('[data-open-lec-notes]');
+        if (openLec) { openLectureNotesModal(openLec.dataset.openLecNotes); return; }
+
+        const remPending = e.target.closest('[data-remove-pending-photo]');
+        if (remPending) {
+          state.pendingPhotos.splice(Number(remPending.dataset.removePendingPhoto), 1);
+          renderPendingPhotos();
+          return;
+        }
+
+        const delLec = e.target.closest('[data-delete-lec-note]');
+        if (delLec) {
+          const cid = delLec.dataset.noteCourse;
+          const nid = delLec.dataset.deleteLecNote;
+          state.lectureNotes[cid] = (state.lectureNotes[cid] || []).filter(x => x.id !== nid);
+          safeSave(STORAGE_KEYS.lectureNotes, state.lectureNotes);
+          renderLectureNotesList(cid);
+          renderCourses();
+          showToast('تم حذف الملاحظة');
+          return;
+        }
+
+        const viewPhoto = e.target.closest('[data-view-photo]');
+        if (viewPhoto) {
+          document.getElementById('lightboxImg').src = viewPhoto.dataset.viewPhoto;
+          const lb = document.getElementById('photoLightbox');
+          lb.classList.remove('hidden');
+          lb.classList.add('flex');
+        }
+      });
+    }
+
+    initTheme();
+    populateCourseSelects();
+    bindEvents();
+    bindExtraModals();
+    bindAiTab();
+    bindScheduleAndNotes();
+    rerenderAll();
+    renderAiTab();
+    updateNotifUI();
+    clearInterval(window.__hasimAlertTimer);
+    window.__hasimAlertTimer = setInterval(checkScheduledAlerts, 60000);
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('installPwaBtn');
+      if (btn) btn.classList.remove('hidden');
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('installPwaBtn');
+      if (btn) btn.classList.add('hidden');
+      showToast('تم تثبيت تطبيق حاسم على جهازك بنجاح!');
+    });
+    const installPwaBtnEl = document.getElementById('installPwaBtn');
+    if (installPwaBtnEl) {
+      installPwaBtnEl.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) {
+          showToast('لتفعيل التثبيت، افتح رابط الموقع بعد رفعه على Netlify أو GitHub Pages.');
+          return;
+        }
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch (e) {}
+        deferredInstallPrompt = null;
+        installPwaBtnEl.classList.add('hidden');
+      });
+    }
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
